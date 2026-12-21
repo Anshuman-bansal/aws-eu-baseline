@@ -1,0 +1,30 @@
+# Terraform / Terragrunt working dirs
+.terraform/
+.terragrunt-cache/
+.terraform.d/
+
+# State never lives in git. Remote state is in S3, see bootstrap/.
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+
+# Real variable files stay local; examples are committed.
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+
+# Local overrides
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Lock files are committed for root modules (bootstrap/, live/ units) only.
+# Reusable modules get their provider versions from the caller.
+modules/**/.terraform.lock.hcl
+
+.DS_Store
+.idea/
+.vscode/
