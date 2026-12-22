@@ -1,0 +1,13 @@
+# Copy to terraform.tfvars and fill in. terraform.tfvars is gitignored.
+
+account_id  = "111122223333"
+region      = "eu-central-1"
+name_prefix = "platform"
+
+# Must exist before apply. KMS rejects a key policy that names a missing role.
+admin_role_arns = ["arn:aws:iam::111122223333:role/platform-admin"]
+
+tags = {
+  Owner       = "platform-team"
+  Environment = "prod"
+}
